@@ -11,9 +11,10 @@ async function HeaderAuthAction() {
     return (
       <Link
         href={user.profile ? "/feed" : "/onboarding"}
-        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-fg transition-colors duration-150 hover:bg-primary-hover active:scale-[0.99]"
+        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-fg transition-colors duration-150 hover:bg-primary-hover active:scale-[0.99] sm:px-4 sm:text-sm"
       >
-        Buka Feed ({user.pointsBalance} Poin)
+        <span>Buka Feed</span>
+        <span className="ml-1 hidden sm:inline">({user.pointsBalance} Poin)</span>
       </Link>
     );
   }
@@ -22,15 +23,15 @@ async function HeaderAuthAction() {
     <div className="flex items-center gap-2">
       <Link
         href="/login"
-        className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted"
+        className="hidden min-h-11 items-center justify-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-surface-muted sm:inline-flex"
       >
         Masuk
       </Link>
       <Link
         href="/login?tab=register"
-        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-fg transition-colors duration-150 hover:bg-primary-hover"
+        className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-fg transition-colors duration-150 hover:bg-primary-hover sm:px-4 sm:text-sm"
       >
-        Daftar
+        Masuk / Daftar
       </Link>
     </div>
   );
@@ -166,8 +167,8 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="mt-7 overflow-x-auto rounded-xl border border-border">
-              <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+            <div className="mt-7 overflow-hidden rounded-xl border border-border">
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-border bg-surface-muted">
                     <th scope="col" className="px-4 py-3.5 font-semibold text-foreground">

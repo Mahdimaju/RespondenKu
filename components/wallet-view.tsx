@@ -300,8 +300,8 @@ export function WalletView({
             mencatat poin pertama Anda.
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-            <table className="w-full min-w-[500px] border-collapse text-left text-sm">
+          <div className="overflow-hidden rounded-xl border border-border bg-surface">
+            <table className="w-full border-collapse text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-muted text-xs font-semibold text-muted">
                   <th scope="col" className="px-4 py-3">

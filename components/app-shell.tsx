@@ -288,7 +288,7 @@ export function AppShell({
             <Link
               href="/profile"
               aria-label={`Profil ${user.name}`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-surface-muted text-xs font-bold text-foreground transition-colors hover:bg-background"
+              className="hidden h-11 w-11 items-center justify-center rounded-lg border border-border-strong bg-surface-muted text-xs font-bold text-foreground transition-colors hover:bg-background sm:inline-flex"
             >
               {initials}
             </Link>
