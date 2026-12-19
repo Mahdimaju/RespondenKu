@@ -84,35 +84,63 @@ export function SurveyTaker({
   const [outcome, setOutcome] = useState<SubmissionOutcome | null>(null);
   const errorAlertRef = useRef<HTMLDivElement>(null);
 
+  const requestStartSession = useCallback(async () => {
+    const res = await fetch(`/api/surveys/${survey.id}/start`, {
+      method: "POST",
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || "Gagal memulai sesi pengisian kuesioner.");
+    }
+    return data as {
+      sessionId: string;
+      startedAt: string;
+      attentionChecks?: PublicAttentionCheck[];
+    };
+  }, [survey.id]);
+
   const startSession = useCallback(async () => {
     setIsStarting(true);
     setStartError(null);
     try {
-      const res = await fetch(`/api/surveys/${survey.id}/start`, {
-        method: "POST",
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setStartError(data.error || "Gagal memulai sesi pengisian kuesioner.");
-        return false;
-      }
+      const data = await requestStartSession();
       setSessionId(data.sessionId);
       setStartedAt(data.startedAt);
       setAttentionChecks(Array.isArray(data.attentionChecks) ? data.attentionChecks : []);
       return true;
-    } catch {
-      setStartError("Koneksi terputus saat memulai sesi kuesioner.");
+    } catch (err) {
+      setStartError(
+        err instanceof Error ? err.message : "Koneksi terputus saat memulai sesi kuesioner."
+      );
       return false;
     } finally {
       setIsStarting(false);
     }
-  }, [survey.id]);
+  }, [requestStartSession]);
 
   useEffect(() => {
-    if (survey.mode === "NATIVE") {
-      void startSession();
-    }
-  }, [survey.mode, startSession]);
+    if (survey.mode !== "NATIVE") return;
+    let cancelled = false;
+    requestStartSession()
+      .then((data) => {
+        if (cancelled) return;
+        setSessionId(data.sessionId);
+        setStartedAt(data.startedAt);
+        setAttentionChecks(Array.isArray(data.attentionChecks) ? data.attentionChecks : []);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setStartError(
+          err instanceof Error ? err.message : "Koneksi terputus saat memulai sesi kuesioner."
+        );
+      })
+      .finally(() => {
+        if (!cancelled) setIsStarting(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [survey.mode, requestStartSession]);
 
   useEffect(() => {
     if (!startedAt || outcome) return;

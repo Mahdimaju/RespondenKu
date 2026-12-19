@@ -40,7 +40,7 @@ export function SurveyBuilder({ currentBalance }: { currentBalance: number }) {
   const [description, setDescription] = useState("");
   const [mode, setMode] = useState<SurveyMode>("NATIVE");
   const [externalUrl, setExternalUrl] = useState("");
-  const [completionCode, setCompletionCode] = useState(() => generateCompletionCode());
+  const [completionCode] = useState(() => generateCompletionCode());
   const [questionCountHint, setQuestionCountHint] = useState(12);
   const [copiedCode, setCopiedCode] = useState(false);
 

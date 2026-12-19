@@ -69,6 +69,7 @@ export async function PUT(request: Request) {
     );
   }
 
+  const safeGender: Gender = gender === "LAKI_LAKI" ? "LAKI_LAKI" : "PEREMPUAN";
   const db = getDb();
   const existing = user.profile;
   const now = new Date();
@@ -129,7 +130,7 @@ export async function PUT(request: Request) {
   ).run(
     user.id,
     birthYear,
-    gender,
+    safeGender,
     city,
     province,
     occupation,
